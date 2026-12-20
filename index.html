@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>我的桌宠</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    width:100%; height:100%;
+    background:transparent;
+    overflow:hidden;
+    user-select:none;
+  }
+  #pet {
+    position:absolute;
+    width:220px;
+    cursor:grab;
+    -webkit-user-drag:none;
+  }
+  #pet:active { cursor:grabbing; }
+  #bubble {
+    position:absolute;
+    max-width:240px;
+    padding:10px 14px;
+    background:rgba(255,255,255,.92);
+    border-radius:14px;
+    font-size:14px;
+    color:#333;
+    box-shadow:0 4px 16px rgba(0,0,0,.15);
+    display:none;
+    pointer-events:none;
+  }
+</style>
+</head>
+<body>
+  < img id="pet" src="pet.png" alt="桌宠">
+  <div id="bubble"></div>
+
+<script>
+  const pet = document.getElementById('pet');
+  const bubble = document.getElementById('bubble');
+  let isDragging = false;
+  let offsetX = 0, offsetY = 0;
+
+  pet.style.left = (window.innerWidth - 260) + 'px';
+  pet.style.top = (window.innerHeight - 320) + 'px';
+
+  pet.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    offsetX = e.clientX - pet.offsetLeft;
+    offsetY = e.clientY - pet.offsetTop;
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    pet.style.left = (e.clientX - offsetX) + 'px';
+    pet.style.top = (e.clientY - offsetY) + 'px';
+    bubble.style.display = 'none';
+  });
+
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+
+  pet.addEventListener('click', () => {
+    const x = pet.offsetLeft;
+    const y = pet.offsetTop;
+    bubble.textContent = '你好呀，我是你的桌宠～';
+    bubble.style.display = 'block';
+    bubble.style.left = x + 'px';
+    bubble.style.top = (y - 50) + 'px';
+
+    clearTimeout(window.bubbleTimer);
+    window.bubbleTimer = setTimeout(() => {
+      bubble.style.display = 'none';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
